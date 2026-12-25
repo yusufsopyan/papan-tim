@@ -17,6 +17,12 @@
      "at": {
       ".validate": "newData.isNumber()"
      },
+     "tua": {
+      ".validate": "newData.isNumber()"
+     },
+     "gaya": {
+      ".validate": "newData.val() == 'peta'"
+     },
      "$x": {
       ".validate": false
      }
@@ -77,6 +83,15 @@
        ".validate": "newData.isString() && newData.val().length <= 30"
       },
       "arc": {
+       ".validate": "newData.val() == true"
+      },
+      "up": {
+       ".validate": "newData.isNumber()"
+      },
+      "tunda": {
+       ".validate": "newData.isNumber()"
+      },
+      "awet": {
        ".validate": "newData.val() == true"
       },
       "who": {

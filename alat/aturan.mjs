@@ -15,9 +15,9 @@ const rules={
  ".read":false,".write":false,
  ruang:{$r:{
   ".read":M,
-  meta:{".write":`${E} && newData.exists()`,".validate":"newData.hasChildren(['name','at'])",name:str(80),bg:str(20),at:num,$x:tidak},
+  meta:{".write":`${E} && newData.exists()`,".validate":"newData.hasChildren(['name','at'])",name:str(80),bg:str(20),at:num,tua:num,gaya:{".validate":"newData.val() == 'peta'"},$x:tidak},
   cols:{$c:{".write":tetap,".validate":"newData.hasChildren(['b','name','pos'])",b:str(24),name:str(60),c:num,pos:num,done:ya,wip:num,$x:tidak}},
-  cards:{$k:{".write":tetap,".validate":"newData.hasChild('t')",t:{".validate":"newData.isString() && newData.val().length > 0 && newData.val().length <= 300"},d:str(16500),at:num,by:str(24),doneAt:num,due:tgl,start:tgl,cov:str(30),arc:ya,
+  cards:{$k:{".write":tetap,".validate":"newData.hasChild('t')",t:{".validate":"newData.isString() && newData.val().length > 0 && newData.val().length <= 300"},d:str(16500),at:num,by:str(24),doneAt:num,due:tgl,start:tgl,cov:str(30),arc:ya,up:num,tunda:num,awet:ya,
    who:{$m:ya},vote:{$m:ya},lab:{$l:ya},chk:{$i:{".validate":"newData.hasChildren(['t','pos'])",t:str(1000),pos:num,ok:ya,$x:tidak}},lnk:{$l:{".validate":"newData.hasChild('u')",u:{".validate":"newData.isString() && newData.val().length <= 2000 && newData.val().matches(/^https?:\\/\\//i)"},n:str(300),$x:tidak}},$x:tidak}},
   place:{$p:{".write":E,".validate":"newData.hasChildren(['k','col','pos'])",k:str(24),col:str(24),pos:num,$x:tidak}},
   labs:{$l:{".write":E,...str(24)}},

@@ -14,7 +14,7 @@ function dariTrello(j){
  const pasangLabel=b=>nl.forEach(([n,c],x)=>t.labs[kunci(b,x)]=c+n);pasangLabel("root");
  const kolom={};j.lists.filter(l=>!l.closed).sort(by).forEach((l,n)=>{const k=kolom[l.id]=id(),done=/\b(done|selesai|closed)\b/i.test(l.name);t.cols[k]={b:"root",name:pt(l.name,60)||"Tanpa nama",c:done?3:[5,1,2,6,4,7,0][n%7],pos:(n+1)*1024,...(done?{done:true}:{})};info.kolom++});
  const kartu={},pendek={},isi=j.cards.filter(c=>!c.isTemplate).sort(by);
- for(const c of isi){const k=kartu[c.id]=id();if(c.shortLink)pendek[c.shortLink]=k;const arc=c.closed||!kolom[c.idList],o=t.cards[k]={t:pt(String(c.name||"").replace(/\s+/g," "),300)||"Tanpa judul",at:lahir(c.id),by:""},due=tg(c.due),start=tg(c.start);
+ for(const c of isi){const k=kartu[c.id]=id();if(c.shortLink)pendek[c.shortLink]=k;const arc=c.closed||!kolom[c.idList],o=t.cards[k]={t:pt(String(c.name||"").replace(/\s+/g," "),300)||"Tanpa judul",at:lahir(c.id),by:"",up:ms(c.dateLastActivity)},due=tg(c.due),start=tg(c.start);
   if(c.desc?.trim())o.d=pt(c.desc,16000);if(due)o.due=due;if(start)o.start=start;
   if(t.cols[kolom[c.idList]]?.done||c.dueComplete)o.doneAt=ms(c.dateLastActivity);
   if(c.idLabels?.length)o.lab=Object.fromEntries(c.idLabels.filter(x=>x in label).map(x=>[kunci("root",label[x]),true]));
