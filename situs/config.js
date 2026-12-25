@@ -2,4 +2,4 @@
 // Nilai ini memang tampil di peramban dan bukan rahasia. Yang menjaga data adalah database.rules.json.
 // Selama kosong, aplikasi hanya bisa dipakai dalam mode coba.
 window.PAPAN_DB??="";
-window.PAPAN_AUTH??={apiKey:"",authDomain:"",projectId:""};
+window.PAPAN_AUTH??={apiKey:"AIzaSyD7ocYc0LPV_QbEjnvxJbwlCmZ60-YrGQ8",authDomain:"projeck-akm.firebaseapp.com",projectId:"projeck-akm"};
