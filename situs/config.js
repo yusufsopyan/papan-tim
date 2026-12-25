@@ -1,0 +1,5 @@
+// Sambungan ke proyek Firebase khusus AKM (Firebase > Project settings > Your apps > SDK setup and configuration).
+// Nilai ini memang tampil di peramban dan bukan rahasia. Yang menjaga data adalah database.rules.json.
+// Selama kosong, aplikasi hanya bisa dipakai dalam mode coba.
+window.PAPAN_DB??="";
+window.PAPAN_AUTH??={apiKey:"",authDomain:"",projectId:""};

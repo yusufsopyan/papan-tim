@@ -1,0 +1,393 @@
+{
+ "rules": {
+  ".read": false,
+  ".write": false,
+  "ruang": {
+   "$r": {
+    ".read": "(auth != null && (root.child('akses').child($r).child('pemilik/u').val() == auth.uid || root.child('akses').child($r).child('orang').child(auth.uid).child('r').exists()))",
+    "meta": {
+     ".write": "(auth != null && (root.child('akses').child($r).child('pemilik/u').val() == auth.uid || root.child('akses').child($r).child('orang').child(auth.uid).child('r').val() == 'e')) && newData.exists()",
+     ".validate": "newData.hasChildren(['name','at'])",
+     "name": {
+      ".validate": "newData.isString() && newData.val().length <= 80"
+     },
+     "bg": {
+      ".validate": "newData.isString() && newData.val().length <= 20"
+     },
+     "at": {
+      ".validate": "newData.isNumber()"
+     },
+     "$x": {
+      ".validate": false
+     }
+    },
+    "cols": {
+     "$c": {
+      ".write": "(auth != null && (root.child('akses').child($r).child('pemilik/u').val() == auth.uid || root.child('akses').child($r).child('orang').child(auth.uid).child('r').val() == 'e')) && (newData.exists() || (auth != null && root.child('akses').child($r).child('pemilik/u').val() == auth.uid))",
+      ".validate": "newData.hasChildren(['b','name','pos'])",
+      "b": {
+       ".validate": "newData.isString() && newData.val().length <= 24"
+      },
+      "name": {
+       ".validate": "newData.isString() && newData.val().length <= 60"
+      },
+      "c": {
+       ".validate": "newData.isNumber()"
+      },
+      "pos": {
+       ".validate": "newData.isNumber()"
+      },
+      "done": {
+       ".validate": "newData.val() == true"
+      },
+      "wip": {
+       ".validate": "newData.isNumber()"
+      },
+      "$x": {
+       ".validate": false
+      }
+     }
+    },
+    "cards": {
+     "$k": {
+      ".write": "(auth != null && (root.child('akses').child($r).child('pemilik/u').val() == auth.uid || root.child('akses').child($r).child('orang').child(auth.uid).child('r').val() == 'e')) && (newData.exists() || (auth != null && root.child('akses').child($r).child('pemilik/u').val() == auth.uid))",
+      ".validate": "newData.hasChild('t')",
+      "t": {
+       ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 300"
+      },
+      "d": {
+       ".validate": "newData.isString() && newData.val().length <= 16500"
+      },
+      "at": {
+       ".validate": "newData.isNumber()"
+      },
+      "by": {
+       ".validate": "newData.isString() && newData.val().length <= 24"
+      },
+      "doneAt": {
+       ".validate": "newData.isNumber()"
+      },
+      "due": {
+       ".validate": "newData.isString() && newData.val().matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)"
+      },
+      "start": {
+       ".validate": "newData.isString() && newData.val().matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)"
+      },
+      "cov": {
+       ".validate": "newData.isString() && newData.val().length <= 30"
+      },
+      "arc": {
+       ".validate": "newData.val() == true"
+      },
+      "who": {
+       "$m": {
+        ".validate": "newData.val() == true"
+       }
+      },
+      "vote": {
+       "$m": {
+        ".validate": "newData.val() == true"
+       }
+      },
+      "lab": {
+       "$l": {
+        ".validate": "newData.val() == true"
+       }
+      },
+      "chk": {
+       "$i": {
+        ".validate": "newData.hasChildren(['t','pos'])",
+        "t": {
+         ".validate": "newData.isString() && newData.val().length <= 1000"
+        },
+        "pos": {
+         ".validate": "newData.isNumber()"
+        },
+        "ok": {
+         ".validate": "newData.val() == true"
+        },
+        "$x": {
+         ".validate": false
+        }
+       }
+      },
+      "lnk": {
+       "$l": {
+        ".validate": "newData.hasChild('u')",
+        "u": {
+         ".validate": "newData.isString() && newData.val().length <= 2000 && newData.val().matches(/^https?:\\/\\//i)"
+        },
+        "n": {
+         ".validate": "newData.isString() && newData.val().length <= 300"
+        },
+        "$x": {
+         ".validate": false
+        }
+       }
+      },
+      "$x": {
+       ".validate": false
+      }
+     }
+    },
+    "place": {
+     "$p": {
+      ".write": "(auth != null && (root.child('akses').child($r).child('pemilik/u').val() == auth.uid || root.child('akses').child($r).child('orang').child(auth.uid).child('r').val() == 'e'))",
+      ".validate": "newData.hasChildren(['k','col','pos'])",
+      "k": {
+       ".validate": "newData.isString() && newData.val().length <= 24"
+      },
+      "col": {
+       ".validate": "newData.isString() && newData.val().length <= 24"
+      },
+      "pos": {
+       ".validate": "newData.isNumber()"
+      },
+      "$x": {
+       ".validate": false
+      }
+     }
+    },
+    "labs": {
+     "$l": {
+      ".write": "(auth != null && (root.child('akses').child($r).child('pemilik/u').val() == auth.uid || root.child('akses').child($r).child('orang').child(auth.uid).child('r').val() == 'e'))",
+      ".validate": "newData.isString() && newData.val().length <= 24"
+     }
+    },
+    "boards": {
+     "$b": {
+      ".write": "(auth != null && (root.child('akses').child($r).child('pemilik/u').val() == auth.uid || root.child('akses').child($r).child('orang').child(auth.uid).child('r').val() == 'e'))",
+      "bg": {
+       ".validate": "newData.isString() && newData.val().length <= 20"
+      },
+      "$x": {
+       ".validate": false
+      }
+     }
+    },
+    "img": {
+     "$k": {
+      ".write": "(auth != null && (root.child('akses').child($r).child('pemilik/u').val() == auth.uid || root.child('akses').child($r).child('orang').child(auth.uid).child('r').val() == 'e'))",
+      ".validate": "newData.isString() && newData.val().length <= 150000 && newData.val().beginsWith('data:image/')"
+     }
+    },
+    "com": {
+     "$k": {
+      ".write": "(auth != null && root.child('akses').child($r).child('pemilik/u').val() == auth.uid)",
+      "$c": {
+       ".write": "(auth != null && (root.child('akses').child($r).child('pemilik/u').val() == auth.uid || root.child('akses').child($r).child('orang').child(auth.uid).child('r').val() == 'e')) && (!data.exists() || root.child('ruang').child($r).child('mem').child(data.child('m').val()).child('u').val() == auth.uid) && (!newData.exists() || root.child('ruang').child($r).child('mem').child(newData.child('m').val()).child('u').val() == auth.uid)",
+       ".validate": "newData.hasChildren(['m','t','at'])",
+       "m": {
+        ".validate": "newData.isString() && newData.val().length <= 24"
+       },
+       "t": {
+        ".validate": "newData.isString() && newData.val().length <= 5000"
+       },
+       "at": {
+        ".validate": "newData.isNumber()"
+       },
+       "$x": {
+        ".validate": false
+       }
+      }
+     }
+    },
+    "act": {
+     "$k": {
+      ".write": "(auth != null && root.child('akses').child($r).child('pemilik/u').val() == auth.uid)",
+      "$a": {
+       ".write": "(auth != null && (root.child('akses').child($r).child('pemilik/u').val() == auth.uid || root.child('akses').child($r).child('orang').child(auth.uid).child('r').val() == 'e')) && !data.exists() && root.child('ruang').child($r).child('mem').child(newData.child('m').val()).child('u').val() == auth.uid",
+       ".validate": "newData.hasChildren(['m','t','at'])",
+       "m": {
+        ".validate": "newData.isString() && newData.val().length <= 24"
+       },
+       "t": {
+        ".validate": "newData.isString() && newData.val().length <= 200"
+       },
+       "at": {
+        ".validate": "newData.isNumber()"
+       },
+       "$x": {
+        ".validate": false
+       }
+      }
+     }
+    },
+    "mem": {
+     "$m": {
+      ".write": "(auth != null && root.child('akses').child($r).child('pemilik/u').val() == auth.uid) || ((auth != null && (root.child('akses').child($r).child('pemilik/u').val() == auth.uid || root.child('akses').child($r).child('orang').child(auth.uid).child('r').val() == 'e')) && newData.child('u').val() == auth.uid && (!data.child('u').exists() || data.child('u').val() == auth.uid))",
+      ".validate": "newData.hasChildren(['name','c','at'])",
+      "name": {
+       ".validate": "newData.isString() && newData.val().length <= 60"
+      },
+      "c": {
+       ".validate": "newData.isNumber()"
+      },
+      "at": {
+       ".validate": "newData.isNumber()"
+      },
+      "u": {
+       ".validate": "newData.isString() && newData.val().length <= 128"
+      },
+      "$x": {
+       ".validate": false
+      }
+     }
+    },
+    "on": {
+     "$m": {
+      "$s": {
+       ".write": "(auth != null && (root.child('akses').child($r).child('pemilik/u').val() == auth.uid || root.child('akses').child($r).child('orang').child(auth.uid).child('r').val() == 'e')) && root.child('ruang').child($r).child('mem').child($m).child('u').val() == auth.uid",
+       ".validate": "newData.val() == true"
+      }
+     }
+    },
+    "$x": {
+     ".validate": false
+    }
+   }
+  },
+  "akses": {
+   "$r": {
+    ".read": "(auth != null && root.child('akses').child($r).child('pemilik/u').val() == auth.uid)",
+    "pemilik": {
+     "u": {
+      ".read": "auth != null && auth.token.firebase.sign_in_provider == 'google.com' && auth.token.email_verified == true"
+     },
+     ".write": "auth != null && auth.token.firebase.sign_in_provider == 'google.com' && auth.token.email_verified == true && !data.exists() && !root.child('ruang').child($r).exists() && newData.child('u').val() == auth.uid",
+     ".validate": "newData.hasChildren(['u','n','em']) && newData.child('em').val() == auth.token.email",
+     "n": {
+      ".validate": "newData.isString() && newData.val().length <= 60"
+     },
+     "em": {
+      ".validate": "newData.isString() && newData.val().length <= 200"
+     },
+     "$x": {
+      ".validate": false
+     }
+    },
+    "orang": {
+     "$u": {
+      ".read": "auth != null && auth.uid == $u",
+      ".write": "(auth != null && root.child('akses').child($r).child('pemilik/u').val() == auth.uid) || (auth != null && auth.uid == $u && !newData.exists()) || (auth != null && auth.token.firebase.sign_in_provider == 'google.com' && auth.token.email_verified == true && auth.uid == $u && !data.exists() && newData.child('em').val() == auth.token.email && newData.child('r').val() == root.child('akses').child($r).child('undang').child(auth.token.email.toLowerCase().replace('.', ',')).val())",
+      ".validate": "newData.hasChildren(['r','n','em'])",
+      "r": {
+       ".validate": "newData.val() == 'e' || newData.val() == 'v'"
+      },
+      "n": {
+       ".validate": "newData.isString() && newData.val().length <= 60"
+      },
+      "em": {
+       ".validate": "newData.isString() && newData.val().length <= 200"
+      },
+      "$x": {
+       ".validate": false
+      }
+     }
+    },
+    "undang": {
+     "$e": {
+      ".read": "auth != null && auth.token.firebase.sign_in_provider == 'google.com' && auth.token.email_verified == true && $e == auth.token.email.toLowerCase().replace('.', ',')",
+      ".write": "(auth != null && root.child('akses').child($r).child('pemilik/u').val() == auth.uid) || (auth != null && auth.token.firebase.sign_in_provider == 'google.com' && auth.token.email_verified == true && $e == auth.token.email.toLowerCase().replace('.', ',') && !newData.exists())",
+      ".validate": "newData.val() == 'e' || newData.val() == 'v'"
+     }
+    },
+    "minta": {
+     "$u": {
+      ".read": "auth != null && auth.uid == $u",
+      ".write": "((auth != null && root.child('akses').child($r).child('pemilik/u').val() == auth.uid) && !newData.exists()) || (auth != null && auth.token.firebase.sign_in_provider == 'google.com' && auth.token.email_verified == true && auth.uid == $u && !data.exists() && root.child('akses').child($r).child('pemilik').exists())",
+      ".validate": "newData.hasChildren(['n','em','at']) && newData.child('em').val() == auth.token.email",
+      "n": {
+       ".validate": "newData.isString() && newData.val().length <= 60"
+      },
+      "em": {
+       ".validate": "newData.isString() && newData.val().length <= 200"
+      },
+      "at": {
+       ".validate": "newData.isNumber()"
+      },
+      "$x": {
+       ".validate": false
+      }
+     }
+    },
+    "$x": {
+     ".validate": false
+    }
+   }
+  },
+  "cadangan": {
+   "$r": {
+    "info": {
+     ".read": "(auth != null && (root.child('akses').child($r).child('pemilik/u').val() == auth.uid || root.child('akses').child($r).child('orang').child(auth.uid).child('r').val() == 'e'))",
+     "$k": {
+      ".write": "(auth != null && root.child('akses').child($r).child('pemilik/u').val() == auth.uid) || ((auth != null && (root.child('akses').child($r).child('pemilik/u').val() == auth.uid || root.child('akses').child($r).child('orang').child(auth.uid).child('r').val() == 'e')) && !data.exists() && newData.exists())",
+      ".validate": "newData.hasChildren(['at','n'])",
+      "at": {
+       ".validate": "newData.val() == now"
+      },
+      "n": {
+       ".validate": "newData.isNumber()"
+      },
+      "$x": {
+       ".validate": false
+      }
+     }
+    },
+    "isi": {
+     ".read": "(auth != null && root.child('akses').child($r).child('pemilik/u').val() == auth.uid)",
+     "$k": {
+      ".write": "(auth != null && root.child('akses').child($r).child('pemilik/u').val() == auth.uid) || ((auth != null && (root.child('akses').child($r).child('pemilik/u').val() == auth.uid || root.child('akses').child($r).child('orang').child(auth.uid).child('r').val() == 'e')) && !data.exists() && newData.exists())",
+      ".validate": "newData.isString()"
+     }
+    },
+    "foto": {
+     "$f": {
+      ".read": "(auth != null && root.child('akses').child($r).child('pemilik/u').val() == auth.uid)",
+      "a": {
+       ".read": "(auth != null && (root.child('akses').child($r).child('pemilik/u').val() == auth.uid || root.child('akses').child($r).child('orang').child(auth.uid).child('r').val() == 'e'))",
+       ".validate": "newData.val() == true"
+      },
+      ".write": "(auth != null && root.child('akses').child($r).child('pemilik/u').val() == auth.uid) || ((auth != null && (root.child('akses').child($r).child('pemilik/u').val() == auth.uid || root.child('akses').child($r).child('orang').child(auth.uid).child('r').val() == 'e')) && !data.exists() && newData.exists())",
+      "d": {
+       ".validate": "newData.isString() && newData.val().length <= 150000"
+      },
+      "$x": {
+       ".validate": false
+      }
+     }
+    },
+    "$x": {
+     ".validate": false
+    }
+   }
+  },
+  "pengguna": {
+   "$u": {
+    ".read": "auth != null && auth.uid == $u",
+    ".write": "auth != null && auth.uid == $u",
+    "papan": {
+     "$r": {
+      "n": {
+       ".validate": "newData.isString() && newData.val().length <= 80"
+      },
+      "bg": {
+       ".validate": "newData.isString() && newData.val().length <= 20"
+      },
+      "$x": {
+       ".validate": false
+      }
+     }
+    },
+    "lihat": {
+     "$r": {
+      ".validate": "newData.isNumber()"
+     }
+    },
+    "$x": {
+     ".validate": false
+    }
+   }
+  }
+ }
+}

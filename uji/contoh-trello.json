@@ -1,0 +1,11 @@
+{"name":"Board uji","lists":[{"id":"l1","name":"To Do List","pos":1,"closed":false},{"id":"l2","name":"To Do List Done","pos":2,"closed":false},{"id":"l3","name":"Lama","pos":3,"closed":true}],
+"labels":[{"id":"b1","name":"Engineering","color":"red"},{"id":"b2","name":"HSE","color":"lime_light"}],
+"members":[{"id":"u1","fullName":"Andi Uji"}],
+"cards":[
+{"id":"6a868edb2cf04748aa4a9e25","shortLink":"AAAA1111","name":"TQ List","desc":"Daftar **TQ**","idList":"l1","pos":1,"closed":false,"idLabels":["b1"],"idMembers":["u1"],"attachments":[{"name":"surat.pdf","url":"https://trello.com/1/cards/x/surat.pdf"}]},
+{"id":"6a868edb2cf04748aa4a9e26","shortLink":"BBBB2222","name":"TQ satu","desc":"","idList":"l1","pos":2,"closed":false,"idLabels":["b1","b2"],"due":"2027-01-10T02:00:00.000Z","attachments":[]},
+{"id":"6a868edb2cf04748aa4a9e27","shortLink":"CCCC3333","name":"TQ dua","desc":"","idList":"l2","pos":1,"closed":false,"idLabels":[],"dateLastActivity":"2026-12-01T00:00:00.000Z"},
+{"id":"6a868edb2cf04748aa4a9e28","shortLink":"DDDD4444","name":"Kartu arsip","desc":"","idList":"l3","pos":1,"closed":false,"idLabels":[]}],
+"checklists":[{"id":"k1","idCard":"6a868edb2cf04748aa4a9e25","name":"TQ OPEN","pos":1,"checkItems":[{"id":"i1","name":"https://trello.com/c/BBBB2222","state":"incomplete","pos":1},{"id":"i2","name":"https://trello.com/c/CCCC3333/9-tq-dua","state":"complete","pos":2},{"id":"i3","name":"Kirim ke CTR","state":"complete","pos":3}]},
+{"id":"k2","idCard":"6a868edb2cf04748aa4a9e26","name":"Balik","pos":1,"checkItems":[{"id":"i4","name":"https://trello.com/c/AAAA1111","state":"incomplete","pos":1}]}],
+"actions":[{"type":"commentCard","date":"2026-12-02T00:00:00.000Z","data":{"card":{"id":"6a868edb2cf04748aa4a9e26"},"text":"Sudah dibalas"},"memberCreator":{"id":"u2","fullName":"Sari Uji"}}]}
