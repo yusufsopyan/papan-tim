@@ -5,7 +5,7 @@ const A=new URL("../",import.meta.url),NS="demo-tim-default-rtdb",G=new URL("uji
 await fetch(`http://127.0.0.1:9000/.settings/rules.json?ns=${NS}`,{method:"PUT",headers:{Authorization:"Bearer owner"},body:readFileSync(new URL("database.rules.json",A))}).then(async r=>assert.ok(r.ok,await r.text()));
 await fetch(`http://127.0.0.1:9000/.json?ns=${NS}`,{method:"DELETE",headers:{Authorization:"Bearer owner"}});
 const T={html:"text/html",js:"text/javascript",css:"text/css",woff2:"font/woff2"};
-const srv=createServer((q,s)=>{let p=q.url.split("?")[0].slice(1)||"index.html";try{const b=readFileSync(new URL("situs/"+p,A));s.setHeader("content-type",T[p.split(".").pop()]||"application/octet-stream");s.end(b)}catch{s.statusCode=404;s.end()}}).listen(8130);
+const srv=createServer((q,s)=>{let p=q.url.split("?")[0].slice(1)||"index.html";try{const b=readFileSync(new URL("docs/"+p,A));s.setHeader("content-type",T[p.split(".").pop()]||"application/octet-stream");s.end(b)}catch{s.statusCode=404;s.end()}}).listen(8130);
 const U="http://localhost:8130/",b=await chromium.launch(),galat=[];
 async function orang(nama,sambung=true,vp={width:1400,height:860}){const c=await b.newContext({viewport:vp,locale:"id-ID"}),p=await c.newPage();p.setDefaultTimeout(10000);
  if(sambung)await p.addInitScript(ns=>{window.PAPAN_DB=`https://${ns}.firebaseio.com`;window.PAPAN_AUTH={apiKey:"uji",authDomain:"demo-tim.firebaseapp.com",projectId:"demo-tim"};window.PAPAN_EMU=9000;window.PAPAN_EMU_AUTH=9099},NS);
